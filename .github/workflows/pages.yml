@@ -149,6 +149,25 @@ jobs:
           test "$n" -gt 100 || { echo "too few blueprint links into the API docs"; exit 1; }
           du -sh _site
 
+      # doc-gen4 omits defining equations longer than 200 characters
+      # (DocGen4.Process.equationLimit, a constant), so the API pages of the three frozen main
+      # statements show only `: Prop`. Replace that notice by a link to the written-out
+      # restatement `Cohesive.*_iff` (Cohesivemodules/StatementsDisplay.lean, proved by Iff.rfl,
+      # whose signature doc-gen4 renders in full). Fails if a notice is missing, so a doc-gen4
+      # change cannot silently drop the link.
+      - name: Link the main statements to their written-out form
+        run: |
+          link() {
+            f="_site/api/Cohesivemodules/$1.html"
+            if ! grep -q 'did not get rendered due to their size' "$f"; then
+              echo "notice not found in $f"; exit 1
+            fi
+            sed -i "s|One or more equations did not get rendered due to their size.|Written out in full: <a href=\"./StatementsDisplay.html#$2\">$2</a> (equal by <code>Iff.rfl</code>).|" "$f"
+          }
+          link Statements Cohesive.mainStatement_iff
+          link StatementsConditional Cohesive.mainStatementConditional_iff
+          link StatementsTwisted Cohesive.mainStatementTwisted_iff
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

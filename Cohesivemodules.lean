@@ -275,6 +275,7 @@ import Cohesivemodules.Comparison.EssSurj
 import Cohesivemodules.Comparison.Equivalence
 import Cohesivemodules.BlockFunctorDef
 import Cohesivemodules.StatementsConditional
+import Cohesivemodules.StatementsDisplay
 import Cohesivemodules.Main
 import Cohesivemodules.MainH1
 import Cohesivemodules.ChecksAlgebra
